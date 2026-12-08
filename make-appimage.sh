@@ -11,6 +11,9 @@ export ICON=https://raw.githubusercontent.com/anomalyco/opencode/refs/heads/dev/
 export DEPLOY_OPENGL=1
 export STARTUPWMCLASS=ai.opencode.desktop
 
+# do not let opencode unset APPDIR
+sed -i -e 's|APPDIR|APPKEK|g' ./AppDir/bin/resources/app.asar
+
 # Deploy dependencies
 quick-sharun ./AppDir/bin/*
 echo 'OPENCODE_DISABLE_AUTOUPDATE=1' >> ./AppDir/.env
